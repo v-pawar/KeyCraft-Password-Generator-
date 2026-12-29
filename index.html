@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7ff" />
+
+    <meta
+      name="description"
+      content="KeyCraft is a simple and secure password generator. Create strong, unique passwords with customizable options."
+    />
+
+    <title>KeyCraft | Secure Password Generator</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Background Effects -->
+    <div class="page-glow glow-one"></div>
+    <div class="page-glow glow-two"></div>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header>
+      <nav class="navbar">
+        <div class="container">
+          <!-- Brand Logo -->
+          <a href="#" class="brand-logo" aria-label="KeyCraft Home">
+            <span class="logo-icon">K</span>
+
+            <span> KeyCraft<span class="brand-dot">.</span> </span>
+
+            <small class="version-badge">v1.0</small>
+          </a>
+
+          <!-- Theme Toggle -->
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch theme"
+          >
+            <span id="themeIcon">☾</span>
+
+            <span class="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="container main-wrap">
+      <!-- =========================
+             HERO SECTION
+        ========================== -->
+
+      <section class="hero-section text-center">
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+
+          SIMPLE. SECURE. PRIVATE.
+        </div>
+
+        <h1>
+          Create passwords<br />
+
+          that keep you <span>safe.</span>
+        </h1>
+
+        <p>
+          Generate strong and unique passwords in seconds. Customize your
+          preferences and protect your accounts.
+        </p>
+      </section>
+
+      <!-- =========================
+             PASSWORD GENERATOR
+        ========================== -->
+
+      <section class="generator-card mx-auto">
+        <!-- Card Heading -->
+
+        <div
+          class="card-heading d-flex justify-content-between align-items-center"
+        >
+          <div>
+            <div class="section-kicker">PASSWORD GENERATOR</div>
+
+            <h2>Make it unbreakable.</h2>
+          </div>
+
+          <div class="shield-badge" aria-hidden="true">♢</div>
+        </div>
+
+        <!-- Password Display -->
+
+        <div class="password-box mt-4">
+          <div class="password-output" id="passwordOutput" aria-live="polite">
+            Your password appears here
+          </div>
+
+          <!-- Copy Button -->
+
+          <button
+            class="icon-button copy-button"
+            id="copyButton"
+            type="button"
+            title="Copy password"
+            aria-label="Copy password"
+            disabled
+          >
+            ▢
+          </button>
+
+          <!-- Regenerate Button -->
+
+          <button
+            class="icon-button refresh-button"
+            id="refreshButton"
+            type="button"
+            title="Generate another password"
+            aria-label="Generate another password"
+          >
+            ↻
+          </button>
+        </div>
+
+        <!-- Copy Feedback -->
+
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <!-- Password Strength -->
+
+        <div class="strength-row mt-3">
+          <div class="strength-label">
+            <span>Password strength</span>
+
+            <strong id="strengthText"> Not generated </strong>
+          </div>
+
+          <div class="strength-track">
+            <div class="strength-fill" id="strengthFill"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Password Length -->
+
+        <div
+          class="length-heading d-flex justify-content-between align-items-center"
+        >
+          <label for="lengthRange" class="control-title">
+            Password length
+          </label>
+
+          <div class="length-value">
+            <span id="lengthValue">16</span>
+
+            <small>/ 64</small>
+          </div>
+        </div>
+
+        <input
+          type="range"
+          class="form-range custom-range"
+          id="lengthRange"
+          min="4"
+          max="64"
+          value="16"
+          aria-label="Password length"
+        />
+
+        <div class="range-labels">
+          <span>4 characters</span>
+
+          <span>64 characters</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Character Options -->
+
+        <div class="options-heading">
+          <div class="control-title">Character types</div>
+
+          <span class="small-muted"> Choose what to include </span>
+        </div>
+
+        <div class="option-list mt-3">
+          <!-- Uppercase -->
+
+          <label class="option-item">
+            <span class="option-symbol uppercase"> A </span>
+
+            <span class="option-copy">
+              <strong>Uppercase</strong>
+
+              <small>A – Z</small>
+            </span>
+
+            <input
+              class="form-check-input option-switch"
+              type="checkbox"
+              id="uppercase"
+              checked
+            />
+          </label>
+
+          <!-- Lowercase -->
+
+          <label class="option-item">
+            <span class="option-symbol lowercase"> a </span>
+
+            <span class="option-copy">
+              <strong>Lowercase</strong>
+
+              <small>a – z</small>
+            </span>
+
+            <input
+              class="form-check-input option-switch"
+              type="checkbox"
+              id="lowercase"
+              checked
+            />
+          </label>
+
+          <!-- Numbers -->
+
+          <label class="option-item">
+            <span class="option-symbol numbers"> 123 </span>
+
+            <span class="option-copy">
+              <strong>Numbers</strong>
+
+              <small>0 – 9</small>
+            </span>
+
+            <input
+              class="form-check-input option-switch"
+              type="checkbox"
+              id="numbers"
+              checked
+            />
+          </label>
+
+          <!-- Symbols -->
+
+          <label class="option-item">
+            <span class="option-symbol symbols"> #& </span>
+
+            <span class="option-copy">
+              <strong>Symbols</strong>
+
+              <small>! @ # $ % & *</small>
+            </span>
+
+            <input
+              class="form-check-input option-switch"
+              type="checkbox"
+              id="symbols"
+            />
+          </label>
+        </div>
+
+        <!-- Additional Settings -->
+
+        <div class="extra-options mt-3">
+          <!-- Exclude Similar Characters -->
+
+          <label class="check-line">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="excludeSimilar"
+            />
+
+            <span>
+              Exclude similar characters
+
+              <small> (i, l, 1, L, o, 0, O) </small>
+            </span>
+          </label>
+
+          <!-- Exclude Ambiguous Symbols -->
+
+          <label class="check-line">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="excludeAmbiguous"
+            />
+
+            <span>
+              Exclude ambiguous symbols
+
+              <small> ({ } [ ] ( ) / \ ' " ` ~ , ; : . &lt; &gt;) </small>
+            </span>
+          </label>
+        </div>
+
+        <!-- Generate Button -->
+
+        <button class="generate-button mt-4" id="generateButton" type="button">
+          Generate secure password
+
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <!-- Privacy Message -->
+
+        <p class="privacy-note">
+          <span>♧</span>
+
+          Generated locally in your browser. Nothing is sent to a server.
+        </p>
+      </section>
+
+      <!-- =========================
+             FOOTER
+        ========================== -->
+
+      <footer class="text-center">
+        <span>KEYCRAFT</span>
+
+        · A little more peace of mind, one password at a time.
+      </footer>
+    </main>
+
+    <!-- =========================
+         VALIDATION MODAL
+    ========================== -->
+
+    <div
+      class="modal fade"
+      id="validationModal"
+      tabindex="-1"
+      aria-labelledby="validationTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+          <div class="modal-symbol">!</div>
+
+          <h3 id="validationTitle">Choose a character type</h3>
+
+          <p>
+            Please switch on at least one option: uppercase, lowercase, numbers,
+            or symbols.
+          </p>
+
+          <button type="button" class="modal-ok" data-bs-dismiss="modal">
+            Got it
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
